@@ -1,0 +1,25 @@
+# Configuración de nginx para el frontend dentro de Kubernetes.
+# El nginx.conf original del repo hace proxy a http://api:3100, un host que
+# no existe en este clúster y que impediría arrancar a nginx. Aquí se sirve
+# solo la SPA (React) con fallback a index.html.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tesis-frontend-nginx
+  namespace: gitops-demo
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name localhost;
+
+        root /usr/share/nginx/html;
+        index index.html;
+
+        gzip on;
+        gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+    }

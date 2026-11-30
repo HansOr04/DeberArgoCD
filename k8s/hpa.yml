@@ -1,15 +1,15 @@
-# Horizontal Pod Autoscaler: mantiene entre 2 y 5 réplicas del
-# Deployment webapp, apuntando a un 50% de uso de CPU (sobre el request).
+# Horizontal Pod Autoscaler: mantiene entre 2 y 5 réplicas del Deployment
+# tesis-frontend, apuntando a un 50% de uso de CPU (sobre el request de 50m).
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: webapp-hpa
+  name: tesis-frontend-hpa
   namespace: gitops-demo
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: webapp
+    name: tesis-frontend
   minReplicas: 2
   maxReplicas: 5
   metrics:
