@@ -1,0 +1,22 @@
+# Aplicación de Argo CD: toma los manifiestos de la carpeta k8s/
+# del repositorio y los sincroniza automáticamente con el clúster.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: deber-argocd
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/HansOr04/DeberArgoCD.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
