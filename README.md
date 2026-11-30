@@ -11,7 +11,7 @@ Este repositorio es la fuente de verdad: Argo CD detecta los cambios en `k8s/` y
 | `k8s/service.yml` | Service `tesis-frontend-svc` tipo NodePort (`port 80 → targetPort 80`, nodePort `30080`) asociado por la etiqueta `app: tesis-frontend` |
 | `k8s/hpa.yml` | HPA `tesis-frontend-hpa`: mínimo 2, máximo 5 réplicas, objetivo 50% de CPU sobre el Deployment `tesis-frontend` |
 | `k8s/configmap.yml` | Configuración de nginx para servir la SPA dentro del clúster (el `nginx.conf` original apunta a un backend `api:3100` que aquí no existe) |
-| `argocd-app.yaml` | Aplicación de Argo CD que apunta a la ruta `k8s/` de este repo con Automated Sync (prune + selfHeal) |
+| `argocd-app.yaml` | Aplicación de Argo CD que apunta a la ruta `k8s/` de este repo con Automated Sync (prune + selfHeal). Ignora `spec.replicas` del Deployment para no pelear con el HPA |
 
 ## Requisitos
 

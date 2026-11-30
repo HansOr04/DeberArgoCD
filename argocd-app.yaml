@@ -14,9 +14,18 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: gitops-demo
+  # El número de réplicas lo gestiona el HPA: Argo CD no debe compararlo
+  # ni devolverlo al valor de Git (2), o "pelearía" con el autoescalado.
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: tesis-frontend
+      jsonPointers:
+        - /spec/replicas
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      - RespectIgnoreDifferences=true
