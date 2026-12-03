@@ -18,6 +18,7 @@ spec:
       labels:
         app: tesis-frontend
         tier: frontend
+        version: v2
     spec:
       containers:
         - name: tesis-frontend
